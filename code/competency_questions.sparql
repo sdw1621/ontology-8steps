@@ -1,0 +1,50 @@
+# =============================================================
+#  역량 질문 (Competency Questions) — SPARQL
+#  단계 2에서 정의한 "온톨로지가 답해야 할 질문"을 실제 질의로 구현
+#  단계 7(검증)에서 이 질의들의 응답 가능 여부로 완전성을 평가한다.
+#  ※ CQ3~CQ6 은 추론(reasoning) 후에만 완전한 답을 반환한다.
+# =============================================================
+
+PREFIX : <http://myperformingarts.com/ontology/performance#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# --- CQ1) 배우 'Jane Doe'가 출연한 모든 공연과 제목은? ---
+SELECT ?perf ?title WHERE {
+    ?perf :hasPerformer :JaneDoe ;
+          :hasTitle ?title .
+}
+
+# --- CQ2) 코미디 장르 공연 중 관객 평점 4.0 이상인 공연은? ---
+SELECT ?title ?rating WHERE {
+    ?perf :hasGenre :Comedy ;
+          :hasRating ?rating ;
+          :hasTitle ?title .
+    FILTER (?rating >= 4.0)
+}
+ORDER BY DESC(?rating)
+
+# --- CQ3) [추론] 뮤지컬 'Cats'가 소속된 모든 상위 조직(섹션·페스티벌)은? ---
+#     isPartOf 가 이행적(TransitiveProperty)이므로
+#     Cats → SummerSection → SeoulArtsFestival 이 자동 도출된다.
+SELECT ?org WHERE {
+    :Cats :isPartOf ?org .
+}
+
+# --- CQ4) [추론] 'National Theatre'가 위치한 모든 상위 지역(도시·국가)은? ---
+#     isLocatedIn 이 이행적이므로 Seoul, Korea 까지 도출된다.
+SELECT ?place WHERE {
+    :NationalTheatre :isLocatedIn ?place .
+}
+
+# --- CQ5) [추론] 'Jane Doe'가 출연하는 공연은? (역 속성 performsIn) ---
+#     hasPerformer owl:inverseOf performsIn 이므로
+#     Cats :hasPerformer JaneDoe 로부터 JaneDoe :performsIn Cats 가 도출된다.
+SELECT ?perf WHERE {
+    :JaneDoe :performsIn ?perf .
+}
+
+# --- CQ6) [추론] 'Summer Classics'와 유사한 공연은? (대칭 속성 isSimilarTo) ---
+#     Cats :isSimilarTo SummerConcert 로부터 역방향이 자동 도출된다.
+SELECT ?similar WHERE {
+    :SummerConcert :isSimilarTo ?similar .
+}

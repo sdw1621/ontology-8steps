@@ -1,0 +1,243 @@
+# =============================================================
+#  공연/전시 서비스 온톨로지 (Performance & Exhibition Ontology)
+#  『지식그래프: AI와 온톨로지로 여는 지식혁명』 3장 8단계 방법론 구현
+#  - 단계 4: 클래스 및 속성 정의
+#  - 단계 5: 관계 정의 (논리적 특성 · 카디널리티)
+#  - 단계 6: 표현 및 구현 (OWL2 / Turtle)
+#  형식: OWL2 · Turtle 구문
+# =============================================================
+
+@prefix :     <http://myperformingarts.com/ontology/performance#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<http://myperformingarts.com/ontology/performance>
+    a owl:Ontology ;
+    rdfs:label "공연/전시 서비스 온톨로지" ;
+    owl:versionInfo "1.0.0" .
+
+# -------------------------------------------------------------
+# [단계 4] 클래스 정의 (owl:Class) + 계층 구조 (rdfs:subClassOf)
+# -------------------------------------------------------------
+
+:Performance   a owl:Class ; rdfs:label "공연" .
+:Musical       a owl:Class ; rdfs:subClassOf :Performance ; rdfs:label "뮤지컬" .
+:Concert       a owl:Class ; rdfs:subClassOf :Performance ; rdfs:label "콘서트" .
+:Opera         a owl:Class ; rdfs:subClassOf :Performance ; rdfs:label "오페라" .
+:Play          a owl:Class ; rdfs:subClassOf :Performance ; rdfs:label "연극" .
+
+:Exhibition    a owl:Class ; rdfs:label "전시" .
+:ArtExhibition a owl:Class ; rdfs:subClassOf :Exhibition ; rdfs:label "미술 전시" .
+
+# 공통 상위 개념 Place (장소 계층) — isLocatedIn 의 정의역/치역
+:Place    a owl:Class ; rdfs:label "장소" .
+:Venue    a owl:Class ; rdfs:subClassOf :Place ; rdfs:label "공연장" .
+:City     a owl:Class ; rdfs:subClassOf :Place ; rdfs:label "도시" .
+:Country  a owl:Class ; rdfs:subClassOf :Place ; rdfs:label "국가" .
+
+:Artist            a owl:Class ; rdfs:label "아티스트" .
+:Ticket            a owl:Class ; rdfs:label "티켓" .
+:Genre             a owl:Class ; rdfs:label "장르" .
+:Section           a owl:Class ; rdfs:label "섹션" .
+:Festival          a owl:Class ; rdfs:label "페스티벌" .
+:ProductionCompany a owl:Class ; rdfs:label "제작사" .
+:Curator           a owl:Class ; rdfs:label "큐레이터" .
+
+# -------------------------------------------------------------
+# [단계 4] 데이터 속성 (owl:DatatypeProperty) — domain / range
+# -------------------------------------------------------------
+
+:hasTitle a owl:DatatypeProperty ;
+    rdfs:label "제목" ;
+    rdfs:range xsd:string .
+
+:hasDuration a owl:DatatypeProperty ;
+    rdfs:label "러닝타임(분)" ;
+    rdfs:domain :Performance ; rdfs:range xsd:integer .
+
+:hasRating a owl:DatatypeProperty ;
+    rdfs:label "관객 평점" ;
+    rdfs:domain :Performance ; rdfs:range xsd:decimal .
+
+:performanceDate a owl:DatatypeProperty ;
+    rdfs:label "공연일" ;
+    rdfs:domain :Performance ; rdfs:range xsd:date .
+
+:openingDate a owl:DatatypeProperty ;
+    rdfs:label "개막일" ;
+    rdfs:domain :Exhibition ; rdfs:range xsd:date .
+
+:hasPrice a owl:DatatypeProperty ;
+    rdfs:label "가격" ;
+    rdfs:domain :Ticket ; rdfs:range xsd:decimal .
+
+# -------------------------------------------------------------
+# [단계 4·5] 객체 속성 (owl:ObjectProperty) + 논리적 특성
+# -------------------------------------------------------------
+
+# 기본 객체 속성
+:takesPlaceAt a owl:ObjectProperty ;
+    rdfs:label "공연 장소" ;
+    rdfs:domain :Performance ; rdfs:range :Venue .
+
+:hasGenre a owl:ObjectProperty ;
+    rdfs:label "장르" ;
+    rdfs:domain :Performance ; rdfs:range :Genre .
+
+:producedBy a owl:ObjectProperty ;
+    rdfs:label "제작사" ;
+    rdfs:domain :Performance ; rdfs:range :ProductionCompany .
+
+:curatedBy a owl:ObjectProperty ;
+    rdfs:label "기획 큐레이터" ;
+    rdfs:domain :Exhibition ; rdfs:range :Curator .
+
+# (단계 5) 함수적 속성 — 한 공연은 한 명의 메인 감독만 가짐
+:hasDirector a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "감독" ;
+    rdfs:domain :Performance ; rdfs:range :Artist .
+
+# (단계 5) 역 속성 — hasPerformer 의 역은 performsIn
+:hasPerformer a owl:ObjectProperty ;
+    rdfs:label "출연 아티스트" ;
+    rdfs:domain :Performance ; rdfs:range :Artist ;
+    owl:inverseOf :performsIn .
+
+:performsIn a owl:ObjectProperty ;
+    rdfs:label "출연 공연" ;
+    rdfs:domain :Artist ; rdfs:range :Performance .
+
+# (단계 5) 이행적 속성 — 장소 포함 관계 (공연장→도시→국가)
+:isLocatedIn a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:label "위치" ;
+    rdfs:domain :Place ; rdfs:range :Place .
+
+# (단계 5) 이행적 속성 — 소속 관계 (공연→섹션→페스티벌)
+:isPartOf a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:label "소속" .
+
+# (단계 5) 대칭적 속성 — 유사 관계
+:isSimilarTo a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "유사 공연" ;
+    rdfs:domain :Performance ; rdfs:range :Performance .
+
+# (단계 5) 카디널리티 제약 — 모든 뮤지컬은 최소 1명의 아티스트가 출연
+:Musical rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty :hasPerformer ;
+    owl:minCardinality "1"^^xsd:nonNegativeInteger
+] .
+
+# -------------------------------------------------------------
+# [단계 6] 인스턴스(개체) 생성 — ABox
+# -------------------------------------------------------------
+
+# 장르 개체
+:Musical_G  a :Genre ; rdfs:label "뮤지컬" .
+:Comedy     a :Genre ; rdfs:label "코미디" .
+:Classical  a :Genre ; rdfs:label "클래식" .
+
+# 아티스트
+:JaneDoe    a :Artist ; rdfs:label "Jane Doe" .
+:TrevorNunn a :Artist ; rdfs:label "Trevor Nunn" .
+
+# 장소 계층 (이행적 isLocatedIn 검증용)
+:NationalTheatre a :Venue ; rdfs:label "National Theatre" ; :isLocatedIn :Seoul .
+:SeoulArtsCenter a :Venue ; rdfs:label "예술의전당" ; :isLocatedIn :Seoul .
+:Seoul a :City ; rdfs:label "서울" ; :isLocatedIn :Korea .
+:Korea a :Country ; rdfs:label "대한민국" .
+
+# 소속 계층 (이행적 isPartOf 검증용)
+:SummerSection    a :Section ; rdfs:label "여름 섹션" ; :isPartOf :SeoulArtsFestival .
+:SeoulArtsFestival a :Festival ; rdfs:label "서울 예술 페스티벌" .
+
+# 공연 1: 뮤지컬 Cats
+:Cats a :Musical ;
+    :hasTitle "Cats"^^xsd:string ;
+    :hasDuration 150 ;
+    :hasRating "4.5"^^xsd:decimal ;
+    :performanceDate "2024-07-20"^^xsd:date ;
+    :takesPlaceAt :NationalTheatre ;
+    :hasPerformer :JaneDoe ;
+    :hasDirector :TrevorNunn ;
+    :hasGenre :Musical_G ;
+    :isPartOf :SummerSection ;
+    :isSimilarTo :SummerConcert .
+
+# 공연 2: 콘서트
+:SummerConcert a :Concert ;
+    :hasTitle "Summer Classics"^^xsd:string ;
+    :hasRating "4.8"^^xsd:decimal ;
+    :performanceDate "2024-08-15"^^xsd:date ;
+    :takesPlaceAt :SeoulArtsCenter ;
+    :hasGenre :Classical .
+
+# 공연 3: 코미디 연극 (평점 4.0 이상 — 역량질문 CQ2 대상)
+:LaughRiot a :Play ;
+    :hasTitle "Laugh Riot"^^xsd:string ;
+    :hasRating "4.2"^^xsd:decimal ;
+    :takesPlaceAt :NationalTheatre ;
+    :hasGenre :Comedy .
+
+# 공연 4: 코미디 연극 (평점 4.0 미만 — 필터로 제외되는지 검증)
+:DullComedy a :Play ;
+    :hasTitle "Dull Comedy"^^xsd:string ;
+    :hasRating "3.5"^^xsd:decimal ;
+    :hasGenre :Comedy .
+
+# =============================================================
+# [전시 도메인 확장] 공연 중심 온톨로지에 전시(Exhibition) 확장
+#  - 추가 클래스: Artwork(작품)
+#  - 추가 속성: featuresWork, createdBy, heldAt, admissionFee
+#  - 추가 인스턴스: 미술 전시 · 큐레이터 · 작품
+# =============================================================
+
+# [단계 4] 전시 관련 클래스 추가
+:Artwork a owl:Class ; rdfs:label "작품" .
+
+# [단계 4·5] 전시 관련 속성 추가
+:heldAt a owl:ObjectProperty ;
+    rdfs:label "전시 장소" ;
+    rdfs:domain :Exhibition ; rdfs:range :Venue .
+
+:featuresWork a owl:ObjectProperty ;
+    rdfs:label "전시 작품" ;
+    rdfs:domain :Exhibition ; rdfs:range :Artwork .
+
+:createdBy a owl:ObjectProperty ;
+    rdfs:label "작가" ;
+    rdfs:domain :Artwork ; rdfs:range :Artist .
+
+:admissionFee a owl:DatatypeProperty ;
+    rdfs:label "입장료" ;
+    rdfs:domain :Exhibition ; rdfs:range xsd:decimal .
+
+# [단계 6] 전시 인스턴스 (ABox)
+:KimCurator a :Curator ; rdfs:label "김큐레이터" .
+:Monet      a :Artist  ; rdfs:label "Claude Monet" .
+:Picasso    a :Artist  ; rdfs:label "Pablo Picasso" .
+
+:SeoulMuseum a :Venue ; rdfs:label "서울시립미술관" ; :isLocatedIn :Seoul .
+
+:WaterLilies a :Artwork ; rdfs:label "수련" ; :createdBy :Monet .
+:Guernica    a :Artwork ; rdfs:label "게르니카" ; :createdBy :Picasso .
+
+# 전시 1: 모네 특별전 (미술 전시, 평점 4.6)
+:MonetExhibition a :ArtExhibition ;
+    :hasTitle "모네 특별전"^^xsd:string ;
+    :openingDate "2024-09-01"^^xsd:date ;
+    :admissionFee "15000"^^xsd:decimal ;
+    :heldAt :SeoulMuseum ;
+    :curatedBy :KimCurator ;
+    :featuresWork :WaterLilies .
+
+# 전시 2: 피카소 회고전 (미술 전시)
+:PicassoExhibition a :ArtExhibition ;
+    :hasTitle "피카소 회고전"^^xsd:string ;
+    :openingDate "2024-10-15"^^xsd:date ;
+    :admissionFee "18000"^^xsd:decimal ;
+    :heldAt :SeoulMuseum ;
+    :curatedBy :KimCurator ;
+    :featuresWork :Guernica .

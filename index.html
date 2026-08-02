@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>온톨로지 구축 8단계 — 지식그래프 프로젝트</title>
+<style>
+  :root{
+    --bg:#EAF0F8; --card:#FFFFFF; --ink:#0E1A2B; --soft:#54657C; --faint:#8393AA;
+    --brand:#1D4ED8; --brand2:#3B82F6; --edge:#0E7490; --line:#D9E2EF;
+    --grape:#7C4DFF; --mint:#0E9F6E; --sun:#B45309;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#070C15;--card:#0F1A2C;--ink:#E8EFF8;--soft:#93A6C1;--faint:#61748E;
+      --brand:#60A5FA;--brand2:#93C5FD;--edge:#22D3EE;--line:rgba(126,155,193,.22);
+      --grape:#B197FC;--mint:#34D399;--sun:#FBBF24;}
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);line-height:1.6;
+    font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+  .wrap{width:100%;max-width:960px;padding:0 22px}
+  header{text-align:center;padding:72px 0 40px;position:relative;overflow:hidden;width:100%}
+  header canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.85;z-index:0}
+  header .in{position:relative;z-index:1}
+  .eyebrow{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--brand);background:color-mix(in srgb,var(--brand) 12%,transparent);padding:7px 15px;border-radius:100px}
+  h1{font-size:clamp(30px,6vw,52px);font-weight:900;letter-spacing:-.03em;margin:18px 0 12px;line-height:1.12}
+  h1 .g{background:linear-gradient(120deg,var(--brand),var(--grape));-webkit-background-clip:text;background-clip:text;color:transparent}
+  header p{font-size:clamp(16px,2.4vw,20px);color:var(--soft);max-width:52ch;margin:0 auto}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:16px 0 12px}
+  @media (max-width:680px){.grid{grid-template-columns:1fr}}
+  .card{display:flex;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--line);
+    border-radius:18px;padding:26px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .2s,border-color .2s;
+    box-shadow:0 10px 26px -18px rgba(20,40,80,.4)}
+  .card:hover{transform:translateY(-4px);border-color:var(--brand);box-shadow:0 16px 34px -18px rgba(20,40,80,.5)}
+  .card.feature{grid-column:1/-1;flex-direction:row;align-items:center;gap:24px}
+  @media (max-width:680px){.card.feature{flex-direction:column;align-items:flex-start}}
+  .ic{width:56px;height:56px;border-radius:15px;flex:none;display:grid;place-items:center}
+  .ic svg{width:30px;height:30px}
+  .card h2{font-size:21px;font-weight:800;letter-spacing:-.01em}
+  .card p{font-size:15px;color:var(--soft)}
+  .card .go{margin-top:auto;font-size:14px;font-weight:800;color:var(--brand);display:flex;align-items:center;gap:6px}
+  .feature .body{flex:1}
+  .feature .cta{flex:none;font-weight:800;font-size:15px;color:#fff;background:var(--brand);
+    padding:14px 24px;border-radius:12px;white-space:nowrap;box-shadow:0 10px 24px -8px var(--brand)}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+  .tag{font-size:12.5px;font-weight:700;color:var(--soft);background:color-mix(in srgb,var(--brand) 8%,transparent);
+    border:1px solid var(--line);padding:4px 11px;border-radius:100px}
+  footer{color:var(--faint);font-size:13.5px;text-align:center;padding:40px 22px 56px;line-height:1.7}
+  footer a{color:var(--brand);text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+  <canvas id="c" aria-hidden="true"></canvas>
+  <div class="wrap in">
+    <span class="eyebrow">Knowledge Graph · Ontology</span>
+    <h1>온톨로지 구축 <span class="g">8단계</span> 프로젝트</h1>
+    <p>공연·전시 서비스를 예시로 배우는 지식그래프 온톨로지 — 발표 슬라이드, 어린이용 시뮬레이터, 실행 가능한 코드까지 한곳에.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <!-- Simulator (feature) -->
+    <a class="card feature" href="playground.html">
+      <span class="ic" style="background:color-mix(in srgb,var(--grape) 16%,transparent)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--grape)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="7" r="2.2"/><circle cx="12" cy="18" r="2.2"/><line x1="6.6" y1="7.4" x2="10.6" y2="16"/><line x1="17.2" y1="8.6" x2="13.4" y2="16.4"/><line x1="7.1" y1="6.3" x2="16.9" y2="6.9"/></svg>
+      </span>
+      <div class="body">
+        <h2>🎮 지식그래프 놀이터 (시뮬레이터)</h2>
+        <p>초등학생도 이해하는 인터랙티브 학습 — 트리플 만들기 · 추론 마법(공연/전시) · 용어 사전 · 품질 검사관.</p>
+        <div class="tags"><span class="tag">인터랙티브</span><span class="tag">공연·전시</span><span class="tag">추론 데모</span></div>
+      </div>
+      <span class="cta">시뮬레이터 열기 →</span>
+    </a>
+
+    <!-- Deck -->
+    <a class="card" href="deck.html">
+      <span class="ic" style="background:color-mix(in srgb,var(--brand) 14%,transparent)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </span>
+      <h2>발표 슬라이드 (17장)</h2>
+      <p>8단계 방법론 + 코드 구현(Turtle·SPARQL·추론·배포)까지. 방향키·클릭 네비게이션, 라이트/다크 지원.</p>
+      <span class="go">덱 보기 →</span>
+    </a>
+
+    <!-- Code -->
+    <a class="card" href="https://github.com/sdw1621/ontology-8steps/tree/main/code">
+      <span class="ic" style="background:color-mix(in srgb,var(--mint) 16%,transparent)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--mint)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </span>
+      <h2>실행 가능한 온톨로지 코드</h2>
+      <p>OWL/Turtle 온톨로지, rdflib 빌드, SPARQL 역량질문, owlrl 추론 검증, Fuseki·Neo4j 배포, Protégé 가이드.</p>
+      <span class="go">GitHub에서 보기 →</span>
+    </a>
+
+    <!-- Methodology doc -->
+    <a class="card" href="https://github.com/sdw1621/ontology-8steps/blob/main/ontology-methodology.md">
+      <span class="ic" style="background:color-mix(in srgb,var(--sun) 16%,transparent)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--sun)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h11l5 5v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><polyline points="14 4 14 9 19 9"/></svg>
+      </span>
+      <h2>방법론 정리 문서</h2>
+      <p>8단계 방법론 전체 정리 + 플로우차트(Mermaid) + Turtle/Cypher 코드 예시. GitHub에서 렌더링되어 보입니다.</p>
+      <span class="go">문서 보기 →</span>
+    </a>
+
+    <!-- Repo -->
+    <a class="card" href="https://github.com/sdw1621/ontology-8steps">
+      <span class="ic" style="background:color-mix(in srgb,var(--edge) 16%,transparent)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--edge)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6 0C6.7 1.3 5.6 1.6 5.6 1.6a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.2 8c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+      </span>
+      <h2>GitHub 저장소</h2>
+      <p>전체 소스와 문서. 클론해서 로컬에서 실행하거나 fork 할 수 있습니다.</p>
+      <span class="go">저장소 열기 →</span>
+    </a>
+  </div>
+</main>
+
+<footer>
+  『지식그래프: AI와 온톨로지로 여는 지식혁명』 3장 학습 프로젝트 · Ontology Development 101 기반<br>
+  공연·전시 도메인 예시 · 코드는 rdflib + owlrl로 실제 추론 검증 완료
+</footer>
+
+<script>
+(function(){
+  const c=document.getElementById('c'),x=c.getContext('2d');
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function cv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
+  let pts=[],raf;
+  function fit(){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
+    c.width=r.width*d;c.height=r.height*d;x.setTransform(d,0,0,d,0,0);
+    pts=Array.from({length:Math.round(r.width/60)},()=>({x:Math.random()*r.width,y:Math.random()*r.height,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*2+1.5}));
+    if(reduce)draw(r);}
+  function draw(r){x.clearRect(0,0,r.width,r.height);const b=cv('--brand2')||'#3B82F6',n=cv('--brand')||'#1D4ED8';
+    for(let i=0;i<pts.length;i++){const p=pts[i];if(!reduce){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>r.width)p.vx*=-1;if(p.y<0||p.y>r.height)p.vy*=-1;}
+      for(let j=i+1;j<pts.length;j++){const q=pts[j],dd=Math.hypot(p.x-q.x,p.y-q.y);if(dd<120){x.globalAlpha=(1-dd/120)*.22;x.strokeStyle=b;x.lineWidth=1;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke();}}}
+    pts.forEach(p=>{x.globalAlpha=.55;x.fillStyle=n;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();});x.globalAlpha=1;}
+  function loop(){draw(c.getBoundingClientRect());raf=requestAnimationFrame(loop);}
+  addEventListener('resize',fit);fit();if(!reduce)loop();
+})();
+</script>
+</body>
+</html>
