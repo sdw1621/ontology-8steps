@@ -11,6 +11,8 @@
 | **[📊 발표 슬라이드 (17장)](deck.html)** | 8단계 방법론 + 코드 구현까지, 방향키/클릭 네비게이션 |
 | **[📄 방법론 정리 문서](ontology-methodology.md)** | 8단계 전체 정리 + 플로우차트 + 코드 예시 |
 | **[💻 실행 가능한 코드](code/)** | OWL/Turtle·rdflib·SPARQL·추론 검증·Fuseki·Neo4j·Protégé |
+| **[⚖️ LPG를 택한 근거](docs/lpg-rationale.md)** | RDF vs LPG 정면 비교 · 가중 평가 · 하이브리드 아키텍처 · 반대 결정 체크리스트 |
+| **[💰 Neo4j 라이선스 조건·비용](docs/neo4j-licensing.md)** | GPLv3 파급 분석 · CE/EE 기능 제약 · Aura 요금 · 연간 TCO 시나리오 |
 
 > Pages가 활성화되면 위 링크는 `https://<사용자>.github.io/<저장소>/` 에서 열립니다.
 
@@ -42,6 +44,15 @@ python 02_validate_and_query.py   # 추론 전/후 역량질문 결과 비교
 | 공연장 위치 | Seoul | + Korea | 이행적 isLocatedIn |
 | 모네 특별전 위치 | Seoul | + Korea | heldAt + 이행 |
 | Jane Doe 출연 | (없음) | Cats | 역속성 performsIn |
+
+## 📑 기술 의사결정 문서 (`docs/`)
+
+| 문서 | 다루는 질문 | 결론 |
+|------|------------|------|
+| [`docs/lpg-rationale.md`](docs/lpg-rationale.md) | 왜 RDF 트리플스토어가 아니라 LPG(Neo4j)인가? | **설계·검증은 RDF/OWL, 운영·서비스는 LPG** — 관계 속성 표현력, 질의 생산성, GQL(ISO/IEC 39075:2024) 표준화, 인력·생태계가 근거. 추론 부재는 "빌드 타임 추론 + 물질화" 구조로 상쇄 |
+| [`docs/neo4j-licensing.md`](docs/neo4j-licensing.md) | Neo4j를 어떤 라이선스로 얼마에 쓰는가? | **학습·PoC 구간은 ₩0** (Community GPLv3 / Enterprise 개발자 라이선스). 유료 전환 시점은 **온라인 백업·RBAC·클러스터링이 필요해지는 순간** |
+
+> ⚠️ 라이선스 문서의 가격은 **2026-08 기준 공개 자료**이며 법률 자문이 아닙니다. 계약 전 벤더·법무 확인이 필요합니다.
 
 ## 8단계 요약
 1. 도메인 이해 → 2. 범위 결정(역량질문) → 3. 개체 탐색 → 4. 클래스·속성 정의 →
